@@ -44,7 +44,8 @@ export function capTranscript(
       stop_ts: item.stop_ts,
       text: item.text,
     };
-    size += JSON.stringify(line).length + 1; // 1 for the comma
+    // Every line after the first also needs a comma before it.
+    size += JSON.stringify(line).length + (lines.length > 0 ? 1 : 0);
     if (size > maxChars) return { lines, truncated: true };
     lines.push(line);
   }

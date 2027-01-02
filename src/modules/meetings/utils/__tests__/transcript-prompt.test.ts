@@ -59,6 +59,19 @@ describe("capTranscript", () => {
     assert.equal(result.lines[0].text, 'Line 0 with "quotes"');
     assert.ok(buildTranscriptMessages("x", result.lines).user.length <= 1000);
   });
+
+  it("keeps a transcript whose JSON is exactly the limit", () => {
+    for (const transcript of [[line("One")], [line("One"), line("Two")]]) {
+      const { lines } = capTranscript(transcript);
+      const exact = buildTranscriptMessages("x", lines).user.length;
+
+      assert.deepEqual(capTranscript(transcript, exact), {
+        lines,
+        truncated: false,
+      });
+      assert.equal(capTranscript(transcript, exact - 1).truncated, true);
+    }
+  });
 });
 
 describe("withTruncationNote", () => {
